@@ -1,0 +1,14 @@
+% A package date in the preamble is not a page number.
+
+\documentclass{article}
+\typeout{[2018/11/1]}
+
+\begin{document}
+\hbox to 1pt{\kern 2pt}
+\newpage
+\hbox to 1pt{\kern 3pt}
+\end{document}
+
+%% output:
+%% T-bracketed-date.tex:7: warning: Overfull \hbox (1.0pt too wide) (page 1)
+%% T-bracketed-date.tex:9: warning: Overfull \hbox (2.0pt too wide) (page 2)
