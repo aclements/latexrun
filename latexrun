@@ -1246,7 +1246,9 @@ class LaTeXFilter:
         # prints a space if not at the beginning of a line, then a
         # "[", then the page number being shipped out (this is
         # usually, but not always, followed by "]").
-        m = re.compile(r'[(){}\n]|(?<=[\n ])\[\d+', re.M).\
+        # Ignore dates like [2018/11/1] printed by packages.  The digit
+        # check prevents matching just part of the year.
+        m = re.compile(r'[(){}\n]|(?<=[\n ])\[\d+(?!\d|/\d)', re.M).\
             search(self.__data, self.__pos)
         if m is None:
             self.__pos = len(self.__data)
